@@ -3,6 +3,7 @@ import { onMounted, onBeforeUnmount, reactive, ref } from 'vue';
 import { ElMessage } from 'element-plus';
 import { User, Lock, Key, Refresh } from '@element-plus/icons-vue';
 import api, { login } from '../api';
+import ThemeToggle from '../ThemeToggle.vue';
 
 const form = reactive({ username: '', password: '', captcha: '' });
 const loading = ref(false);
@@ -76,6 +77,7 @@ async function submit() {
 
 <template>
   <div class="login-page">
+    <div class="theme-corner"><ThemeToggle /></div>
     <el-card class="login-card" shadow="always">
       <h1>Nginx HA Proxy Manager</h1>
       <div class="sub">反向代理伺服器節點管理系統</div>
@@ -120,17 +122,18 @@ async function submit() {
   box-sizing: border-box;
 }
 .login-card { width: 100%; max-width: 380px; }
+.theme-corner { position: fixed; top: 12px; right: 12px; }
 h1 { font-size: 22px; margin: 4px 0; text-align: center; }
-.sub { color: #888; font-size: 13px; text-align: center; margin-bottom: 24px; }
+.sub { color: var(--el-text-color-secondary); font-size: 13px; text-align: center; margin-bottom: 24px; }
 .err { margin-bottom: 16px; }
 .btn { width: 100%; }
-.hint { color: #aaa; font-size: 12px; text-align: center; margin-top: 16px; }
+.hint { color: var(--el-text-color-placeholder); font-size: 12px; text-align: center; margin-top: 16px; }
 .captcha-row { display: flex; align-items: center; gap: 8px; width: 100%; }
 .captcha-row .el-input { flex: 1; min-width: 0; }
 .captcha-img {
   flex: none; width: 120px; height: 44px; padding: 0; border: 1px solid var(--el-border-color);
-  border-radius: 4px; overflow: hidden; cursor: pointer; background: #f5f5f5;
+  border-radius: 4px; overflow: hidden; cursor: pointer; background: var(--el-fill-color-light);
 }
 .captcha-img img { display: block; }
-.captcha-empty { font-size: 12px; color: #999; }
+.captcha-empty { font-size: 12px; color: var(--el-text-color-secondary); }
 </style>

@@ -113,7 +113,7 @@
 │        ├─ ipGroupService.js   IP 群組（IpGroups）：新增 / 修改 / 刪除、引用檢查、部署時展開
 │        ├─ ruleImport.js       網域規則 CSV 匯入解析、格式檢查、重複比對與匯出
 │        └─ healthService.js    節點燈號（SSH + nginx active）與 CPU / RAM / 硬碟使用率
-├─ frontend/                    Vue 3 + Vite + Element Plus（views/Login.vue、views/Dashboard.vue）
+├─ frontend/                    Vue 3 + Vite + Element Plus（views/Login.vue、views/Dashboard.vue、theme.js 淺色／深色主題）
 ├─ docs/                        系統說明書（去識別化，可對外提供）、節點建置操作手冊、WAF 防護操作手冊
 └─ .claude/skills/              Claude 技能：deploy-nginx-node（建節點）、nginx-node-ops（節點維運）、nginx-waf（WAF 安裝與維運）
 ```
@@ -227,6 +227,13 @@ pm2 save          # 記住程序清單，服務重啟後自動還原
   | 逾時、連線失敗、非 JSON 回應 | 認證服務逾時 / 無法連線 / 回應異常 | 502 |
 
 - 舊版 SOAP 認證（`soapAuth.js` 與 `SOAP_*` 設定）已移除，升級時請自 `backend/.env` 刪除 `SOAP_*` 參數並補上 `AUTH_API_*`。
+
+## 淺色 / 深色主題
+
+- 登入頁右上角與管理頁標題列（登出鈕左側）有主題切換鈕（月亮 = 切到深色、太陽 = 切到淺色）。
+- 第一次開啟時跟隨作業系統的淺色 / 深色設定；切換後記在瀏覽器 `localStorage`（鍵 `theme`），下次開啟沿用。
+- 深色模式使用 Element Plus 內建深色變數（`html.dark`），自訂樣式一律改用 `var(--el-text-color-*)`、`var(--el-fill-color-*)` 等主題變數；新增樣式時請勿寫死灰階色碼，以免深色模式看不清。
+- 列印的「網域名稱申請單」固定為白底黑字，不受主題影響。
 
 ## 帳號管理
 

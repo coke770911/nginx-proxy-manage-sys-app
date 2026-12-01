@@ -23,9 +23,13 @@ const version = __APP_VERSION__;
 </template>
 
 <style>
+/* 頁面底色：淺色 / 深色主題（html.dark 由 theme.js 切換） */
+:root { --app-bg: #f4f6fa; }
+html.dark { --app-bg: #141414; }
 body {
   margin: 0;
-  background: #f4f6fa;
+  background: var(--app-bg);
+  color: var(--el-text-color-primary);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
 }
 .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
@@ -34,11 +38,11 @@ body {
   padding: 14px 16px 18px;
   text-align: center;
   font-size: 12px;
-  color: #909399;
-  border-top: 1px solid #e4e7ed;
+  color: var(--el-text-color-secondary);
+  border-top: 1px solid var(--el-border-color-light);
   line-height: 1.8;
 }
-.app-footer .sep { margin: 0 8px; color: #c0c4cc; }
+.app-footer .sep { margin: 0 8px; color: var(--el-text-color-placeholder); }
 @media (max-width: 600px) {
   .app-footer span { display: block; }
   .app-footer .sep { display: none; }
